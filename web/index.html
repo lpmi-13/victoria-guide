@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>VictoriaMetrics Guide</title>
+  <link rel="stylesheet" href="/lab/style.css">
+  <script defer src="/lab/launcher.js"></script>
+</head>
+<body>
+  <header class="top"><div class="mark">VM<span>Guide</span></div><span>Learn to investigate metrics in VictoriaMetrics</span></header>
+  <main>
+    <section class="hero"><div class="eyebrow">REMOTE LAB · THREE LESSONS</div><h1>Find the evidence in real vmui.</h1><p>Practice reading metrics, comparing a service with its baseline, and finding what drives series count. Every lesson uses a live VictoriaMetrics run.</p></section>
+    <section class="controls"><label for="key">Scenario key</label><input id="key" maxlength="80" aria-describedby="key-help"><button id="new-key" type="button">New key</button><small id="key-help">The same key gives the same relative data. A new key changes the answer.</small></section>
+    <div id="active-note" class="notice" hidden></div>
+    <div id="lessons" class="grid" aria-live="polite"></div>
+    <div id="preparing" class="preparing" hidden><div class="spinner"></div><h2>Preparing your run</h2><p>Importing history and checking that the evidence is queryable…</p><div class="bar"><span></span></div><p id="prep-error" role="alert"></p></div>
+  </main>
+</body>
+</html>

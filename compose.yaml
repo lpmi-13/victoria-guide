@@ -1,0 +1,37 @@
+name: vmguide
+services:
+  gateway:
+    image: victoria-guide-gateway:local
+    build:
+      context: .
+      target: gateway
+    container_name: vmguide-gateway
+    command: gateway
+    ports:
+      - "${LAB_PORT:-8080}:8080"
+    environment:
+      CONTROLLER_URL: http://vmguide-controller:8090
+      WEB_DIR: /app/web
+    networks:
+      - core
+    restart: unless-stopped
+  controller:
+    image: victoria-guide-controller:local
+    build:
+      context: .
+      target: controller
+    container_name: vmguide-controller
+    command: controller
+    environment:
+      LAB_ROOT: ${PWD}
+      APP_IMAGE: victoria-guide-gateway:local
+      VM_IMAGE: victoriametrics/victoria-metrics:v1.157.0
+      AGENT_IMAGE: victoriametrics/vmagent:v1.157.0
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      - core
+    restart: unless-stopped
+networks:
+  core:
+    name: vmguide-core

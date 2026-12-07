@@ -1,0 +1,52 @@
+kind: playground
+name: victoria-guide
+base: docker
+title: VictoriaMetrics Guide
+description: Learn to investigate real metrics in VictoriaMetrics vmui.
+categories:
+  - linux
+markdown: |-
+  Open the Lab tab, choose a lesson and mode, and investigate in VictoriaMetrics' own vmui.
+  The terminal is optional. Demonstration shows the controls; Guided gives you room to work.
+playground:
+  networks:
+    - name: local
+      subnet: 172.16.0.0/24
+  machines:
+    - name: docker-01
+      users:
+        - name: root
+        - name: laborant
+          default: true
+      drives:
+        - source: oci://ghcr.io/lpmi-13/victoria-guide-rootfs:v1
+          mount: /
+          size: 12GiB
+      network:
+        interfaces:
+          - network: local
+      resources:
+        cpuCount: 2
+        ramSize: 4GiB
+  tabs:
+    - id: lab
+      kind: http-port
+      name: Lab
+      machine: docker-01
+      number: 8080
+      target: window
+  initTasks:
+    start_lab:
+      name: start_lab
+      machine: docker-01
+      init: true
+      user: laborant
+      timeout_seconds: 600
+      run: |
+        set -eu
+        /home/laborant/victoria-guide/iximiuz/start-lab.sh
+  initConditions: {}
+  accessControl:
+    canList: [anyone]
+    canRead: [anyone]
+    canStart: [anyone]

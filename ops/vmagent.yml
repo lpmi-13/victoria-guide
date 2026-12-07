@@ -1,0 +1,8 @@
+global:
+  scrape_interval: 5s
+scrape_configs:
+  - job_name: shop-fleet
+    static_configs:
+      - targets:
+          - run-exporter:9100
+    honor_labels: true
