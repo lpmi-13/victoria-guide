@@ -2,6 +2,8 @@
 
 A three-lesson, two-mode lab in VictoriaMetrics' native vmui. The current scope follows [the remote lab plan](../plan-docs/VICTORIAMETRICS_REMOTE_LAB_PLAN.md). The broader guide plan's Solo mode, extra scenarios, operator tracks, and scoring are deferred.
 
+For completed work and the next-session queue, see [LEDGER.md](LEDGER.md).
+
 | Lesson ID | Learner finding | vmui evidence |
 | --- | --- | --- |
 | `orientation` | Interpret a counter, its labels, graph, and table | Query over a useful window |
