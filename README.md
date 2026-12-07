@@ -40,9 +40,11 @@ Demonstration moves a visible cursor, clicks vmui controls, fills the native Que
 
 ## Packaging for iximiuz
 
-`iximiuz/manifest.yaml` defines one Docker VM with a new-window Lab tab and a 2 vCPU / 4 GiB / 12 GiB starting allocation. `iximiuz/build-rootfs-image.sh` builds the first-party images, saves them with pinned VictoriaMetrics v1.157.0 and vmagent images, and builds a rootfs image. `iximiuz/publish-rootfs-image.sh` pushes that image and prints its immutable digest. Replace the manifest's rootfs source with the printed digest before syncing it with `labctl`.
+`iximiuz/manifest.yaml` defines one Docker VM with a new-window Lab tab and a 2 vCPU / 4 GiB / 12 GiB starting allocation. `iximiuz/build-rootfs-image.sh` builds the first-party images, saves them with pinned VictoriaMetrics v1.157.0 and vmagent images, and builds a rootfs image.
 
-The local implementation is ready for a real playground audit. The proposed machine size, cold boot and reset times, memory peak, browser behavior behind the iximiuz HTTP proxy, and session idle lifetime still require measurement on iximiuz. The manifest's `v1` rootfs reference is a staging value until an image is published.
+Run `bash iximiuz/publish-rootfs-image.sh` to build and push the rootfs, pin the manifest to its immutable digest, and create or update the iximiuz playground. The first run publishes `v1`; each later run increments the tag. A specific new `vN` tag can be passed as an argument. The first package push may create a private GHCR package. Set its visibility to public in GitHub package settings, then run `bash iximiuz/publish-rootfs-image.sh --sync-remote` to finish syncing. The script checks anonymous pull access before syncing.
+
+Start a session with `labctl playground start <name>`, using the `name` in `iximiuz/manifest.yaml`. The proposed machine size, cold boot and reset times, memory peak, browser behavior behind the iximiuz HTTP proxy, and session idle lifetime still require measurement on iximiuz.
 
 ## Source map
 

@@ -1,5 +1,5 @@
 kind: playground
-name: victoria-guide
+name: victoria-guide-febfe004
 base: docker
 title: VictoriaMetrics Guide
 description: Learn to investigate real metrics in VictoriaMetrics vmui.
@@ -19,7 +19,7 @@ playground:
         - name: laborant
           default: true
       drives:
-        - source: oci://ghcr.io/lpmi-13/victoria-guide-rootfs:v1
+        - source: oci://ghcr.io/lpmi-13/victoria-guide-rootfs@sha256:ee49608ca4ff2857e150773d948776da4255c6f1f915f9d33998fb053fd15a54
           mount: /
           size: 12GiB
       network:
